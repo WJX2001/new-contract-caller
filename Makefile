@@ -5,15 +5,15 @@ LDFLAGSSTRING +=-X main.GitCommit=$(GITCOMMIT)
 LDFLAGSSTRING +=-X main.GitDate=$(GITDATE)
 LDFLAGS := -ldflags "$(LDFLAGSSTRING)"
 
-VRF_ABI_ARTIFACT := ./abis/DappLinkVRF.sol/DappLinkVRF.json
+VRF_ABI_ARTIFACT := ./abis/DappLinkVRFManager.json
 FACTORY_ABI_ARTIFACT := ./abis/DappLinkVRFFactory.sol/DappLinkVRFFactory.json
 
 
-dapplink-vrf:
-	env GO111MODULE=on go build -v $(LDFLAGS) ./cmd/dapplink-vrf
+contract-caller:
+	env GO111MODULE=on go build -v $(LDFLAGS) ./cmd/contract-caller
 
 clean:
-	rm dapplink-vrf
+	rm contract-caller
 
 test:
 	go test -v ./...
@@ -57,7 +57,7 @@ binding-factory:
 		rm $(temp)
 
 .PHONY: \
-	dapplink-vrf \
+	contract-caller \
 	bindings \
 	binding-vrf \
 	binding-factory \

@@ -21,7 +21,7 @@ type ContractCaller struct {
 	stopped  atomic.Bool
 }
 
-func NewontractCaller(ctx context.Context, cfg *config.Config, shutdown context.CancelCauseFunc) (*ContractCaller, error) {
+func NewContractCaller(ctx context.Context, cfg *config.Config, shutdown context.CancelCauseFunc) (*ContractCaller, error) {
 
 	// ethClient, err := node.DialEthClient(ctx, cfg.Chain.ChainRpcUrl)
 	// if err != nil {
@@ -84,10 +84,14 @@ func (cc *ContractCaller) Start(ctx context.Context) error {
 	return nil
 }
 
-func (cc *ContractCaller) Stop() error {
+func (cc *ContractCaller) Stop(ctx context.Context) error {
 	err := cc.worker.Close()
 	if err != nil {
 		return err
 	}
 	return nil
+}
+
+func (cc *ContractCaller) Stopped() bool {
+	return cc.stopped.Load()
 }
